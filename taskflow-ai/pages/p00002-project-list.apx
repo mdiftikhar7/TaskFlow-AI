@@ -1,0 +1,135 @@
+page 2 (
+    name: Projects
+    alias: PROJECT-LIST
+    title: TaskFlow AI - Projects
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region projects (
+        name: Projects
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: tableView
+            tableName: PROJECTS
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column PROJECT_ID (
+            type: plainText
+            source {
+                dataType: number
+            }
+            heading {
+                heading: Project ID
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column PROJECT_NAME (
+            type: plainText
+            source {
+                dataType: varchar2
+            }
+            heading {
+                heading: Project Name
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column STATUS (
+            type: plainText
+            source {
+                dataType: varchar2
+            }
+            heading {
+                heading: Status
+            }
+            layout {
+                sequence: 30
+            }
+        )
+
+        column START_DATE (
+            type: plainText
+            source {
+                dataType: date
+            }
+            heading {
+                heading: Start Date
+            }
+            layout {
+                sequence: 40
+            }
+        )
+
+        column END_DATE (
+            type: plainText
+            source {
+                dataType: date
+            }
+            heading {
+                heading: End Date
+            }
+            layout {
+                sequence: 50
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            source {
+                dataType: timestamp
+            }
+            heading {
+                heading: Created On
+            }
+            layout {
+                sequence: 60
+            }
+        )
+    )
+
+    button create-project (
+        buttonName: CREATE_PROJECT
+        label: Create Project
+        layout {
+            sequence: 10
+            region: @projects
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 3
+            }
+        }
+    )
+
+)
