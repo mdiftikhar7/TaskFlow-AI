@@ -2,13 +2,16 @@ page 2 (
     name: Projects
     alias: PROJECT-LIST
     title: TaskFlow AI - Projects
+
     appearance {
         pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
+
     navigation {
         cursorFocus: doNotFocusCursor
     }
+
     security {
         pageAccessProtection: argumentsMustHaveChecksum
         formAutoComplete: false
@@ -17,15 +20,18 @@ page 2 (
     region projects (
         name: Projects
         type: interactiveReport
+
         source {
             location: localDatabase
             type: tableView
             tableName: PROJECTS
         }
+
         layout {
             sequence: 10
             slot: body
         }
+
         appearance {
             template: @/standard
             templateOptions: #DEFAULT#
@@ -113,17 +119,20 @@ page 2 (
     button create-project (
         buttonName: CREATE_PROJECT
         label: Create Project
+
         layout {
             sequence: 10
             region: @projects
             slot: create
         }
+
         appearance {
             buttonTemplate: @/text
             hot: true
             templateOptions: #DEFAULT#
             icon: fa-plus
         }
+
         behavior {
             action: redirectThisApp
             target: {
@@ -131,5 +140,4 @@ page 2 (
             }
         }
     )
-
 )
